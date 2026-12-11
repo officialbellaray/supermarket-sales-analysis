@@ -1,65 +1,41 @@
-# Supermarket Sales Performance Analysis
+# Data Analytics Portfolio: Bella Glory Ugochukwu
 
-## Project Overview
+Two projects, each analysed twice: once in **SQL** and once in **Python (pandas)**, so every number can be cross-checked.
 
-This project analyzes historical supermarket sales data from three branches in Yangon, Mandalay, and Naypyitaw, covering January 1 to March 30, 2019.
+| Project | Data | SQL | Python |
+|---|---|---|---|
+| Supermarket sales analysis | 1,000 invoices, 3 branches, Jan-Mar 2019 | `sql/supermarket_analysis.sql` | `python/supermarket_analysis.py` |
+| Cardiac patient analysis | 1,319 patient records, 9 variables | `sql/medical_analysis.sql` | `python/medical_analysis.py` |
 
-My goal was to understand sales performance, compare product lines and branches, and communicate business insights through a dashboard.
+An Excel dashboard for the supermarket project is in `dashboard/supermarket_sales_dashboard.pdf`.
 
-## Objectives
+## How to run
 
-* Analyze key sales performance indicators.
-* Compare sales across product lines.
-* Evaluate branch performance.
-* Examine sales trends over time.
-* Explore customer-type and payment-method distributions.
-* Present findings through a web-based dashboard.
+```bash
+pip install pandas matplotlib openpyxl
+python run_sql.py                          # loads the CSVs into SQLite and runs both .sql files
+python python/supermarket_analysis.py      # prints findings, saves charts to outputs/
+python python/medical_analysis.py
+```
 
-## Tools Used
+## Supermarket sales: key findings
 
-* Microsoft Excel — data inspection, cleaning checks, PivotTables, and KPI summaries.
-* AI-assisted dashboard development — dashboard design and implementation.
-* GitHub — planned project storage and portfolio presentation.
+- **Data quality:** 1,000 unique invoices, 0 missing values, and price x quantity + 5% tax reconciles to the invoice total on every row.
+- **The "gross income" column is not profit.** It equals the 5% tax field on all 1,000 rows, so this analysis reports sales only and does not claim profit.
+- **Timing matters more than product mix.** Saturday averages 37% more sales per day than Monday, and 19:00-19:59 is the busiest hour (12.3% of sales).
+- **Branch B (Mandalay) has a service gap:** 17.8% of its invoices are rated below 5, against 12.8% at Branch C.
+- Product lines, payment methods and customer types all sit within a narrow range (15-17% shares), so they are weak levers.
 
-## Key Metrics
+**Recommendations:** staff up for Saturday and the 19:00 peak; review service at Branch B; test a Monday promotion; confirm the real profit definition before any margin reporting.
 
-| Metric               |     Result |
-| -------------------- | ---------: |
-| Total sales          | 322,966.75 |
-| Invoices             |      1,000 |
-| Units sold           |      5,510 |
-| Average ticket value |     322.97 |
-| Average rating       |    6.97/10 |
+## Cardiac patient dataset: key findings
 
-*Currency is not specified in the source dataset.*
+- 1,319 records, 0 missing, 0 duplicates, but **4 implausible vital signs remained** (three heart rates of 1,111 bpm and one systolic pressure of 42). They are flagged and excluded from the heart-rate and blood-pressure averages.
+- 61.4% of patients (810) are positive. The share rises with age: 38.8% under 40, 77.1% at 70 and over. It is higher in men (64.7%) than in women (55.0%).
+- Average troponin is about 22x higher, and CK-MB about 9x higher, in positive cases.
+- A simple rule (troponin > 0.014 or CK-MB > 5) flags 99.4% of positive cases and clears 93.9% of negatives.
 
-## Key Findings
+**Limits:** this is a descriptive analysis of one dataset, not a clinical tool. The positive rate is far above any general population, so the sample is not representative. The result label is probably defined partly from these cardiac markers, so the marker rule's accuracy is partly circular.
 
-* Food and beverages recorded the highest product-line sales at approximately 56,145.
-* Naypyitaw recorded the highest branch sales at 110,568.71.
-* Members accounted for 50.8% of sales.
-* Cash accounted for 34.7% of sales by payment method.
-* March covers only the period through March 30, so it is not a complete calendar month.
-
-## Data Quality and Limitations
-
-The dashboard reports 1,000 unique invoices, zero missing source values, and exact matches between the raw and cleaned common fields.
-
-The reported gross income equals the tax field. I therefore do not treat it as verified operating or net profit. The original external dataset source and currency also remain unconfirmed.
-
-## Business Recommendations
-
-* Investigate the factors contributing to strong food and beverages sales.
-* Review health and beauty sales to identify possible improvement opportunities.
-* Examine the practices and product mix associated with Naypyitaw's performance.
-* Investigate branch rating differences.
-* Verify the financial definitions before making profitability decisions.
-
-## Project Status
-
-Excel analysis and dashboard report completed. GitHub publication and final portfolio integration are pending.
-
-## Author
-
-Glory Bella — Data Analyst
-
+## Tools
+Python (pandas, matplotlib), SQL (SQLite: CTEs, window functions, CASE), Excel (Pivot Tables, dashboards).
