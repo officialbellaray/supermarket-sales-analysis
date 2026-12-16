@@ -1,0 +1,4 @@
+Branch,City,sales,invoices,avg_ticket,rating,pct_of_sales,pct_low_rated
+A,Yangon,106200.37,340,312.35,7.03,32.9,15.3
+B,Mandalay,106197.67,332,319.87,6.82,32.9,17.8
+C,Naypyitaw,110568.71,328,337.1,7.07,34.2,12.8
