@@ -18,6 +18,7 @@ Analysis of 1,000 supermarket invoices (Jan-Mar 2019, 3 branches) in **SQL**, **
 pip install pandas matplotlib
 python run_sql.py                         # runs the SQL file on the CSV (SQLite)
 python python/supermarket_analysis.py     # prints findings, saves charts to outputs/
+python python/build_dashboard.py          # rebuilds the dashboard (JPEG and PDF)
 ```
 
 ## Key findings
@@ -28,7 +29,7 @@ python python/supermarket_analysis.py     # prints findings, saves charts to out
 - **Branch B (Mandalay) has a service gap:** 17.8% of invoices are rated below 5, against 12.8% at Branch C.
 - Product lines, payment methods and customer types all sit within a narrow range (15-17% shares), so they are weak levers.
 
-![Overview](outputs/supermarket_overview.png)
+![Dashboard](supermarket_sales_dashboard.jpeg)
 
 ## Recommendations
 
